@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title></title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root{
+  --bg1:#e9f8ff;
+  --bg2:#f7fdff;
+  --bg3:#dff5ff;
+  --card:#ffffff;
+  --card2:#f3fbff;
+  --ink:#24445c;
+  --muted:#6b8799;
+  --blue:#5bb9ff;
+  --blue2:#84d7ff;
+  --deep:#2f83c7;
+  --navy:#1d5d92;
+  --pink:#ff8fc7;
+  --yellow:#ffe58a;
+  --good:#2fbf71;
+  --good-bg:#e9fff3;
+  --bad:#ff5f7e;
+  --bad-bg:#fff0f4;
+  --line:#cceeff;
+  --shadow:0 18px 44px rgba(47,131,199,.16);
+  --soft-shadow:0 10px 24px rgba(47,131,199,.10);
+  --radius:28px;
+  --tap:50px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Nunito',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(132,215,255,.55), transparent 22%),
+    radial-gradient(circle at 90% 18%, rgba(255,229,138,.45), transparent 20%),
+    radial-gradient(circle at 72% 84%, rgba(255,143,199,.22), transparent 24%),
+    linear-gradient(180deg,var(--bg1),var(--bg2) 52%,var(--bg3));
+  overflow-x:hidden;
+}
+
+body::before, body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+body::before{
+  background-image:
+    radial-gradient(circle, rgba(91,185,255,.28) 0 7px, transparent 8px),
+    radial-gradient(circle, rgba(255,255,255,.7) 0 5px, transparent 6px),
+    radial-gradient(circle, rgba(255,143,199,.18) 0 6px, transparent 7px);
+  background-size:130px 130px, 190px 190px, 240px 240px;
+  background-position:20px 18px, 80px 100px, 160px 60px;
+  animation:bubbles 18s linear infinite;
+  opacity:.65;
+}
+body::after{
+  background:linear-gradient(180deg, rgba(255,255,255,.55), transparent 24%);
+}
+@keyframes bubbles{
+  from{background-position:20px 18px,80px 100px,160px 60px}
+  to{background-position:20px -112px,80px -90px,160px -180px}
+}
+
+button{font:inherit}
+.app{
+  position:relative;
+  z-index:1;
+  width:min(100% - 24px, 1280px);
+  max-width:1280px;
+  margin:0 auto;
+  padding:16px 0 70px;
+}
+.hero{
+  border:1px solid rgba(255,255,255,.85);
+  border-radius:34px;
+  padding:26px clamp(18px, 3vw, 34px) 20px;
+  background:linear-gradient(135deg, rgba(255,255,255,.92), rgba(226,247,255,.86));
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  position:relative;
+}
+.hero::after{
+  content:"🫧";
+  position:absolute;
+  right:18px;
+  top:12px;
+  font-size:54px;
+  opacity:.28;
+  transform:rotate(10deg);
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 12px;
+  border-radius:999px;
+  background:#e7f7ff;
+  color:var(--deep);
+  font-weight:900;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  border:1px solid var(--line);
+}
+h1{
+  font-family:'Baloo 2',cursive;
+  margin:10px 0 4px;
+  font-size:clamp(32px,8vw,56px);
+  line-height:.98;
+  color:var(--navy);
+  letter-spacing:-.02em;
+}
+.sub{
+  margin:0;
+  color:var(--muted);
+  font-weight:800;
+  font-size:15px;
+  max-width:760px;
+}
+.feature-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 11px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid var(--line);
+  color:var(--deep);
+  font-weight:900;
+  font-size:12px;
+  box-shadow:0 6px 14px rgba(47,131,199,.08);
+}
+
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:16px 0;
+}
+.stat{
+  background:rgba(255,255,255,.92);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:13px 14px;
+  box-shadow:var(--soft-shadow);
+}
+.stat .num{
+  display:block;
+  font-family:'Baloo 2',cursive;
+  font-size:28px;
+  line-height:1;
+  color:var(--navy);
+}
+.stat .lab{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:900;
+  margin-top:4px;
+}
+
+.panel{
+  background:rgba(255,255,255,.94);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:clamp(14px, 2vw, 20px);
+}
+.bars{
+  display:grid;
+  gap:12px;
+  margin-bottom:14px;
+}
+.bar-label{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--navy);
+  font-weight:900;
+  font-size:13px;
+  margin-bottom:6px;
+}
+.track{
+  height:16px;
+  background:#e5f6ff;
+  border:1px solid #c7ebff;
+  border-radius:999px;
+  overflow:hidden;
+}
+.fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--blue),var(--blue2),#b8ecff);
+  border-radius:999px;
+  transition:width .25s ease;
+}
+.score-fill{
+  background:linear-gradient(90deg,var(--good),#a7f2c8);
+}
+.section-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  overflow-x:visible;
+  scrollbar-width:none;
+  padding:2px 0 6px;
+}
+.section-tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 1 178px;
+  border:none;
+  min-height:42px;
+  padding:9px 12px;
+  border-radius:999px;
+  background:#f1fbff;
+  color:var(--deep);
+  border:1px solid var(--line);
+  font-weight:900;
+  cursor:pointer;
+  transition:.18s ease;
+  white-space:nowrap;
+}
+.tab.active{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:#fff;
+  box-shadow:0 10px 20px rgba(91,185,255,.25);
+}
+.tab.done{
+  border-color:rgba(47,191,113,.35);
+  background:var(--good-bg);
+  color:var(--good);
+}
+
+.quiz-card{
+  margin-top:16px;
+  background:rgba(255,255,255,.96);
+  border:1px solid var(--line);
+  border-radius:34px;
+  box-shadow:var(--shadow);
+  padding:clamp(16px, 2.4vw, 28px);
+  position:relative;
+  overflow:hidden;
+}
+.quiz-card::before{
+  content:"";
+  position:absolute;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle, rgba(132,215,255,.28), transparent 66%);
+  right:-70px;top:-70px;
+}
+.q-meta{
+  position:relative;
+  z-index:1;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+.q-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:#edf9ff;
+  border:1px solid var(--line);
+  color:var(--deep);
+  font-weight:900;
+}
+.q-topic{
+  color:var(--muted);
+  font-weight:900;
+  font-size:13px;
+}
+.question{
+  position:relative;
+  z-index:1;
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(23px,4vw,32px);
+  line-height:1.16;
+  color:var(--navy);
+  margin:18px 0 14px;
+}
+.blank{
+  display:inline-block;
+  min-width:86px;
+  border-bottom:4px dotted var(--blue);
+  color:var(--pink);
+}
+.options{
+  position:relative;
+  z-index:1;
+  display:grid;
+  gap:10px;
+}
+.option{
+  width:100%;
+  text-align:left;
+  border:none;
+  border-radius:22px;
+  padding:14px 15px;
+  min-height:var(--tap);
+  background:#f7fcff;
+  color:var(--ink);
+  border:2px solid #d9f2ff;
+  font-weight:900;
+  cursor:pointer;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  transition:.16s ease;
+}
+.option:hover:not(:disabled){
+  transform:translateY(-1px);
+  background:#eef9ff;
+  border-color:var(--blue2);
+}
+.option:disabled{cursor:default}
+.letter{
+  flex:0 0 auto;
+  width:30px;
+  height:30px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#e6f7ff;
+  color:var(--deep);
+  font-family:'Baloo 2',cursive;
+  font-weight:900;
+}
+.option.correct{
+  background:var(--good-bg);
+  border-color:var(--good);
+  color:#17643b;
+  box-shadow:0 0 0 4px rgba(47,191,113,.12);
+}
+.option.correct .letter{background:var(--good);color:#fff}
+.option.wrong{
+  background:var(--bad-bg);
+  border-color:var(--bad);
+  color:#9b2840;
+  box-shadow:0 0 0 4px rgba(255,95,126,.12);
+}
+.option.wrong .letter{background:var(--bad);color:#fff}
+.explanation{
+  display:none;
+  position:relative;
+  z-index:1;
+  margin-top:14px;
+  padding:14px;
+  border-radius:22px;
+  background:#fffaf0;
+  border:2px dashed #c8ecff;
+}
+.explanation.show{display:block}
+.ex-title{
+  color:var(--navy);
+  font-weight:1000;
+  font-family:'Baloo 2',cursive;
+  font-size:20px;
+  margin-bottom:6px;
+}
+.explanation p{margin:7px 0;color:#3a5870;font-weight:800}
+.explanation .counter{
+  color:#8d6171;
+  background:#fff;
+  border:1px solid #f6d7e6;
+  padding:8px 10px;
+  border-radius:15px;
+}
+.actions{
+  margin-top:14px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.btn{
+  border:none;
+  border-radius:18px;
+  min-height:48px;
+  padding:12px 16px;
+  cursor:pointer;
+  font-weight:1000;
+  color:#fff;
+  background:linear-gradient(135deg,var(--blue),var(--deep));
+  box-shadow:0 10px 20px rgba(47,131,199,.18);
+}
+.btn.secondary{
+  background:#fff;
+  color:var(--deep);
+  border:2px solid var(--line);
+  box-shadow:none;
+}
+.btn.pink{
+  background:linear-gradient(135deg,var(--pink),#ff72b6);
+}
+.btn:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.review{
+  display:none;
+  margin-top:14px;
+}
+.review.show{display:block}
+.review-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(42px,1fr));
+  gap:8px;
+}
+.dot{
+  border:none;
+  min-height:42px;
+  border-radius:14px;
+  font-weight:1000;
+  color:var(--deep);
+  background:#eef9ff;
+  border:1px solid var(--line);
+  cursor:pointer;
+}
+.dot.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.dot.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.dot.current{outline:3px solid rgba(91,185,255,.28)}
+
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:rgba(32,65,90,.35);
+  backdrop-filter:blur(8px);
+  z-index:40;
+}
+.modal.show{display:flex}
+.result-box{
+  width:min(520px,100%);
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:34px;
+  box-shadow:0 22px 60px rgba(30,80,120,.22);
+  padding:24px 20px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.result-box::before{
+  content:"🏆";
+  display:block;
+  font-size:58px;
+  margin-bottom:4px;
+}
+.result-title{
+  font-family:'Baloo 2',cursive;
+  color:var(--navy);
+  font-size:36px;
+  line-height:1;
+  margin:0 0 8px;
+}
+.result-score{
+  font-family:'Baloo 2',cursive;
+  font-size:54px;
+  color:var(--blue);
+  line-height:1;
+}
+.result-msg{
+  color:var(--muted);
+  font-weight:900;
+  font-size:16px;
+  margin:8px auto 16px;
+  max-width:420px;
+}
+.sound-toggle{
+  position:fixed;
+  right:14px;
+  bottom:14px;
+  z-index:30;
+  border:none;
+  width:54px;
+  height:54px;
+  border-radius:999px;
+  background:#fff;
+  border:2px solid var(--line);
+  box-shadow:var(--shadow);
+  color:var(--deep);
+  font-size:22px;
+  cursor:pointer;
+}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:82px;
+  transform:translateX(-50%);
+  z-index:60;
+  background:rgba(30,93,146,.94);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:900;
+  font-size:13px;
+  opacity:0;
+  pointer-events:none;
+  transition:.2s ease;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+@media(max-width:900px){
+  .app{
+    width:min(100% - 18px, 100%);
+    padding-top:10px;
+  }
+  .section-tabs{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+  }
+  .tab{
+    flex:0 0 auto;
+  }
+}
+@media(max-width:720px){
+  .app{
+    width:min(100% - 16px, 100%);
+  }
+  .dashboard{grid-template-columns:1fr 1fr}
+  .dashboard .stat:last-child{grid-column:1/-1}
+  .quiz-card{padding:15px;border-radius:28px}
+  .actions .btn{flex:1 1 140px}
+}
+</style>
+
+<style id="layout-fit-patch">
+@media (min-width: 1100px){
+  .question{max-width:1120px;}
+  .options{grid-template-columns:1fr;}
+  .review-grid{grid-template-columns:repeat(15,minmax(42px,1fr));}
+}
+@media (min-width: 1360px){
+  .app{width:min(100% - 32px, 1320px);}
+}
+</style>
+
+</head>
+<body>
+<div class="app" id="app">
+  <header class="hero">
+    <span class="kicker">🫧 Linking Verbs Practice</span>
+    <h1>B1 Quiz Practice</h1>
+    <p class="sub"></p>
+    <div class="feature-row">
+      <span class="chip">✅ Self-grading</span>
+      <span class="chip">📊 Live progress</span>
+      <span class="chip">🏆 Result popup</span>
+      <span class="chip">🔄 Reset anytime</span>
+    </div>
+  </header>
+
+  <section class="dashboard">
+    <div class="stat"><span class="num" id="doneNum">0</span><span class="lab">đã làm</span></div>
+    <div class="stat"><span class="num" id="scoreNum">0</span><span class="lab">đúng</span></div>
+    <div class="stat"><span class="num" id="percentNum">0%</span><span class="lab">accuracy</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="bars">
+      <div>
+        <div class="bar-label"><span>Progress</span><span id="progressText">0/30</span></div>
+        <div class="track"><div class="fill" id="progressFill"></div></div>
+      </div>
+      <div>
+        <div class="bar-label"><span>Score bar</span><span id="scoreText">0/30</span></div>
+        <div class="track"><div class="fill score-fill" id="scoreFill"></div></div>
+      </div>
+    </div>
+    <nav class="section-tabs" id="sectionTabs"></nav>
+    <div class="review" id="review"><div class="review-grid" id="reviewGrid"></div></div>
+  </section>
+
+  <main class="quiz-card" id="quizCard"></main>
+</div>
+
+<button class="sound-toggle" id="soundToggle" title="Sound on/off">🔊</button>
+<div class="toast" id="toast">Correct!</div>
+
+<div class="modal" id="modal">
+  <div class="result-box">
+    <h2 class="result-title">Result</h2>
+    <div class="result-score" id="finalScore">0/30</div>
+    <p class="result-msg" id="finalMsg"></p>
+    <div class="actions" style="justify-content:center">
+      <button class="btn" id="closeModal">Review bài</button>
+      <button class="btn secondary" id="resetModal">Làm lại</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const sections = [
+  {id:'be', icon:'🌟', title:'BE verbs', subtitle:'am / is / are / was / were'},
+  {id:'seem', icon:'💫', title:'Seem / Appear / Look', subtitle:'vẻ như / trông như'},
+  {id:'sense', icon:'🌸', title:'Sense verbs', subtitle:'feel / sound / smell / taste'},
+  {id:'change', icon:'🦋', title:'Become / Get / Grow / Turn', subtitle:'trở nên / chuyển sang'},
+  {id:'remain', icon:'🏡', title:'Remain / Stay / Keep', subtitle:'vẫn / giữ nguyên'},
+  {id:'mixed', icon:'🎯', title:'Mixed B1', subtitle:'tricky linking verbs'}
+];
+
+const questions = [
+  {
+    s:'be',
+    q:'My brother _____ very tired after the football match yesterday.',
+    opts:['is','was','are','were'],
+    a:1,
+    exp:'Có “yesterday” nên ta cần quá khứ. Chủ ngữ “My brother” là số ít → dùng <b>was</b>.',
+    counter:'Đừng chọn “is” vì “is” là hiện tại. Ví dụ: He is tired now. Nhưng yesterday → He was tired.'
+  },
+  {
+    s:'be',
+    q:'The children _____ excited about the school trip tomorrow.',
+    opts:['am','is','are','was'],
+    a:2,
+    exp:'“The children” là số nhiều. Khi nói trạng thái hiện tại / gần tương lai, ta dùng <b>are</b>.',
+    counter:'Không dùng “is” vì “is” đi với he/she/it hoặc danh từ số ít.'
+  },
+  {
+    s:'be',
+    q:'I _____ not sure about the answer.',
+    opts:['am','is','are','were'],
+    a:0,
+    exp:'Chủ ngữ “I” luôn đi với <b>am</b> ở hiện tại: I am, I am not.',
+    counter:'“I is” hoặc “I are” là sai grammar cơ bản.'
+  },
+  {
+    s:'be',
+    q:'There _____ two new students in our class last week.',
+    opts:['is','are','was','were'],
+    a:3,
+    exp:'“two new students” là số nhiều, và “last week” là quá khứ → <b>were</b>.',
+    counter:'Nếu hiện tại: There are two students. Nếu quá khứ: There were two students.'
+  },
+  {
+    s:'be',
+    q:'The weather _____ cold and windy yesterday morning.',
+    opts:['were','are','was','am'],
+    a:2,
+    exp:'“The weather” là chủ ngữ số ít. “yesterday morning” là mốc quá khứ rõ ràng → <b>was</b>.',
+    counter:'Không dùng “were” vì weather không phải số nhiều. Không dùng “are/is” vì yesterday morning là quá khứ.'
+  },
+
+  {
+    s:'seem',
+    q:'She _____ unhappy, but she said everything was fine.',
+    opts:['seems','seeming','seem','seemed'],
+    a:3,
+    exp:'Mệnh đề sau dùng “said” và “was”, nên câu đang kể quá khứ. Ta chọn <b>seemed</b>.',
+    counter:'“seems” là hiện tại: She seems unhappy now. Ở đây câu kể lại việc đã xảy ra.'
+  },
+  {
+    s:'seem',
+    q:'The new teacher _____ very friendly.',
+    opts:['appearing','appears','appear','is appeared'],
+    a:1,
+    exp:'Sau linking verb “appear” ta dùng tính từ: <b>appears very friendly</b> = có vẻ rất thân thiện.',
+    counter:'Không nói “is appeared friendly”. “Appear” đã là động từ chính rồi.'
+  },
+  {
+    s:'seem',
+    q:'This exercise _____ easy at first, but it is actually tricky.',
+    opts:['look','looking','looks','is look'],
+    a:2,
+    exp:'“This exercise” là số ít, hiện tại → <b>looks</b>. Look + adjective = trông có vẻ.',
+    counter:'Không dùng “is look”. Ta nói “It looks easy”, không phải “It is look easy”.'
+  },
+  {
+    s:'seem',
+    q:'They _____ confused when I explained the rule too quickly.',
+    opts:['seems','seem','seemed','seeming'],
+    a:2,
+    exp:'“explained” là quá khứ, nên dùng <b>seemed</b>. Sau seemed là adjective “confused”.',
+    counter:'“They seem confused” đúng nếu đang nói hiện tại. Nhưng câu này kể quá khứ.'
+  },
+  {
+    s:'seem',
+    q:'The story _____ interesting, so I bought the book.',
+    opts:['seeming','appeared to','seemed','was seemed'],
+    a:2,
+    exp:'Cấu trúc đúng là <b>The story seemed interesting</b>. Seem + adjective = có vẻ thú vị.',
+    counter:'“appeared to interesting” sai vì appear to phải đi với verb: appeared to be interesting. “seeming interesting” không đứng làm động từ chính trong câu này.'
+  },
+
+  {
+    s:'sense',
+    q:'This soup _____ delicious. Did you make it yourself?',
+    opts:['tasting','taste','is taste','tastes'],
+    a:3,
+    exp:'Sense verb “taste” đi với adjective: <b>tastes delicious</b>. Chủ ngữ soup số ít → tastes.',
+    counter:'Không nói “is taste delicious”. Nói “It tastes delicious” hoặc “It is delicious”.'
+  },
+  {
+    s:'sense',
+    q:'Your idea _____ great, but we need more time to discuss it.',
+    opts:['sound','sounds','sounding','is sounded'],
+    a:1,
+    exp:'“Your idea” là số ít. Sound + adjective = nghe có vẻ. → <b>sounds great</b>.',
+    counter:'“is sounded” thường là passive, không dùng cho nghĩa “nghe có vẻ”.'
+  },
+  {
+    s:'sense',
+    q:'The flowers in the garden _____ wonderful after the rain.',
+    opts:['smells','are smell','smell','smelling'],
+    a:2,
+    exp:'“The flowers” là số nhiều nên dùng <b>smell</b>. Smell + adjective = có mùi.',
+    counter:'Nếu chủ ngữ số ít: The flower smells wonderful.'
+  },
+  {
+    s:'sense',
+    q:'I _____ nervous before the speaking test yesterday.',
+    opts:['feel','am feel','feeling','felt'],
+    a:3,
+    exp:'Có “yesterday” nên câu đang kể lại cảm giác trong quá khứ → <b>felt nervous</b>.',
+    counter:'“I feel nervous” đúng nếu nói hiện tại. Nhưng yesterday → I felt nervous. Không nói “am feel nervous”.'
+  },
+  {
+    s:'sense',
+    q:'The music _____ relaxing, so we stayed longer.',
+    opts:['sounded','sound','sounds','is sounded'],
+    a:0,
+    exp:'“stayed” là quá khứ, nên chọn <b>sounded</b>. Sounded relaxing = nghe rất thư giãn.',
+    counter:'“sounds relaxing” là hiện tại; ở đây câu kể lại việc đã xảy ra.'
+  },
+
+  {
+    s:'change',
+    q:'He _____ more confident after joining the debate club.',
+    opts:['becomes','became','become','becoming'],
+    a:1,
+    exp:'“after joining...” mô tả sự thay đổi đã xảy ra. Dùng quá khứ: <b>became more confident</b>.',
+    counter:'Không dùng “become” sau he trong quá khứ. “He became”, không phải “He become”.'
+  },
+  {
+    s:'change',
+    q:'It is _____ late. We should go home now.',
+    opts:['got','gets','getting','get'],
+    a:2,
+    exp:'Cụm đúng trong hiện tại tiếp diễn là <b>It is getting late</b> = trời đang muộn dần.',
+    counter:'“It is get late” sai. Sau “is” phải là V-ing nếu dùng continuous.'
+  },
+  {
+    s:'change',
+    q:'The leaves _____ yellow in autumn.',
+    opts:['turns','turned','turning','turn'],
+    a:3,
+    exp:'“The leaves” số nhiều, diễn tả sự thật thường xuyên → <b>turn yellow</b>.',
+    counter:'Nếu “The leaf” số ít thì mới dùng “turns yellow”.'
+  },
+  {
+    s:'change',
+    q:'My little sister is growing _____ every year.',
+    opts:['tall','taller','tallest','tallly'],
+    a:1,
+    exp:'“every year” cho thấy sự thay đổi tăng dần. Ta dùng so sánh hơn: <b>growing taller</b>.',
+    counter:'“growing tall” có thể hiểu là trở nên cao, nhưng “every year” làm nghĩa “ngày càng cao hơn” rõ hơn.'
+  },
+  {
+    s:'change',
+    q:'The sky suddenly _____ dark before the storm.',
+    opts:['turned','tasted','sounded','remained'],
+    a:0,
+    exp:'Khi nói bầu trời chuyển sang tối/sẫm màu, ta dùng <b>turned dark</b>. Turn + adjective thường diễn tả sự chuyển màu hoặc chuyển trạng thái.',
+    counter:'“tasted” dùng cho vị, “sounded” dùng cho âm thanh/ý tưởng, còn “remained dark” nghĩa là vẫn tối chứ không nhấn mạnh sự chuyển đổi đột ngột.'
+  },
+
+  {
+    s:'remain',
+    q:'Please _____ quiet during the test.',
+    opts:['remains','remain','remaining','remained'],
+    a:1,
+    exp:'Sau “Please” dùng động từ nguyên mẫu. <b>remain quiet</b> = giữ yên lặng.',
+    counter:'Không dùng “Please remains”. Sau please không chia s/es.'
+  },
+  {
+    s:'remain',
+    q:'The shop _____ open until 10 p.m.',
+    opts:['stays','stay','stayed','staying'],
+    a:0,
+    exp:'“The shop” số ít, thói quen/lịch hoạt động hiện tại → <b>stays open</b>.',
+    counter:'“stay open” dùng với số nhiều: The shops stay open.'
+  },
+  {
+    s:'remain',
+    q:'You should _____ calm when things go wrong.',
+    opts:['keeps','kept','keep','keeping'],
+    a:2,
+    exp:'Sau “should” dùng động từ nguyên mẫu. <b>keep calm</b> = giữ bình tĩnh.',
+    counter:'Không dùng “should keeps”. Modal verb + V nguyên mẫu.'
+  },
+  {
+    s:'remain',
+    q:'Although many things changed, their friendship _____ strong.',
+    opts:['remaining','remain','remains','remained'],
+    a:3,
+    exp:'“changed” là quá khứ, nên dùng <b>remained strong</b> = vẫn bền chặt.',
+    counter:'“remains strong” dùng khi nói hiện tại: Their friendship remains strong today.'
+  },
+  {
+    s:'remain',
+    q:'The door _____ closed because it was very cold outside.',
+    opts:['became','stayed','sounded','tasted'],
+    a:1,
+    exp:'Câu cần nghĩa “vẫn đóng / giữ ở trạng thái đóng”. Với chủ ngữ “The door”, cách tự nhiên là <b>stayed closed</b>.',
+    counter:'“became closed” không tự nhiên trong ngữ cảnh này; “sounded/tasted” sai vì door không liên quan đến âm thanh hay vị ở câu này.'
+  },
+
+  {
+    s:'mixed',
+    q:'This milk _____ sour. Don’t drink it.',
+    opts:['sounds','tastes','looks','becomes'],
+    a:1,
+    exp:'Với đồ ăn/uống và vị, dùng <b>taste</b>. “This milk tastes sour” = sữa có vị chua.',
+    counter:'“sounds sour” là sai vì sound liên quan đến âm thanh/ý tưởng nghe có vẻ.'
+  },
+  {
+    s:'mixed',
+    q:'The room _____ silent after the teacher entered.',
+    opts:['tasted','sounded','became','smelled'],
+    a:2,
+    exp:'Room chuyển từ ồn sang im lặng → dùng verb chỉ thay đổi trạng thái: <b>became silent</b>.',
+    counter:'“sounded silent” không tự nhiên ở đây vì trọng tâm là trạng thái của căn phòng, không phải âm thanh nghe như thế nào.'
+  },
+  {
+    s:'mixed',
+    q:'The plan _____ good, but it may be expensive.',
+    opts:['tastes','smells','turns','sounds'],
+    a:3,
+    exp:'Ý tưởng/kế hoạch “nghe có vẻ tốt” → <b>sounds good</b>.',
+    counter:'“tastes good” dùng cho thức ăn; “smells good” dùng cho mùi; “turns good” không tự nhiên.'
+  },
+  {
+    s:'mixed',
+    q:'She _____ calm, although she was really worried inside.',
+    opts:['tasted','looked','became','kept'],
+    a:1,
+    exp:'Bề ngoài của cô ấy trông bình tĩnh → <b>looked calm</b>.',
+    counter:'“kept calm” nghĩa là cô ấy giữ bình tĩnh thật; nhưng câu nói “although worried inside” nhấn mạnh vẻ ngoài.'
+  },
+  {
+    s:'mixed',
+    q:'The problem _____ unsolved for several weeks.',
+    opts:['became','sounded','remained','tasted'],
+    a:2,
+    exp:'“unsolved for several weeks” = vẫn chưa được giải quyết trong nhiều tuần → <b>remained unsolved</b>.',
+    counter:'“became unsolved” không đúng logic: vấn đề không “trở nên chưa giải quyết”, mà nó “vẫn chưa được giải quyết”.'
+  }
+];
+
+let state = {
+  current:0,
+  answers:Array(questions.length).fill(null),
+  sound:true
+};
+
+const $ = s => document.querySelector(s);
+const sectionTabs = $('#sectionTabs');
+const quizCard = $('#quizCard');
+const reviewGrid = $('#reviewGrid');
+const modal = $('#modal');
+
+function sectionOf(q){return sections.find(x=>x.id===q.s)}
+
+function makeTabs(){
+  sectionTabs.innerHTML = sections.map(sec=>{
+    const idx = questions.findIndex(q=>q.s===sec.id);
+    return `<button class="tab" data-go="${idx}">${sec.icon} ${sec.title}</button>`;
+  }).join('');
+  sectionTabs.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click',()=>goTo(+btn.dataset.go));
+  });
+}
+
+function makeReview(){
+  $('#review').classList.add('show');
+  reviewGrid.innerHTML = questions.map((q,i)=>{
+    const ans = state.answers[i];
+    let cls = '';
+    if(ans !== null) cls = ans === q.a ? 'correct' : 'wrong';
+    if(i === state.current) cls += ' current';
+    return `<button class="dot ${cls}" data-go="${i}">${i+1}</button>`;
+  }).join('');
+  reviewGrid.querySelectorAll('.dot').forEach(btn=>btn.addEventListener('click',()=>goTo(+btn.dataset.go)));
+}
+
+function updateStats(){
+  const done = state.answers.filter(x=>x!==null).length;
+  const correct = state.answers.reduce((sum,ans,i)=>sum + (ans===questions[i].a ? 1 : 0),0);
+  const percent = done ? Math.round(correct/done*100) : 0;
+  $('#doneNum').textContent = done;
+  $('#scoreNum').textContent = correct;
+  $('#percentNum').textContent = percent + '%';
+  $('#progressText').textContent = `${done}/${questions.length}`;
+  $('#scoreText').textContent = `${correct}/${questions.length}`;
+  $('#progressFill').style.width = (done/questions.length*100) + '%';
+  $('#scoreFill').style.width = (correct/questions.length*100) + '%';
+
+  sectionTabs.querySelectorAll('.tab').forEach((tab,idx)=>{
+    const sec = sections[idx];
+    const indices = questions.map((q,i)=>q.s===sec.id?i:null).filter(x=>x!==null);
+    const secDone = indices.every(i=>state.answers[i]!==null);
+    tab.classList.toggle('done',secDone);
+    tab.classList.toggle('active',questions[state.current].s===sec.id);
+  });
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+
+function render(){
+  const q = questions[state.current];
+  const sec = sectionOf(q);
+  const ans = state.answers[state.current];
+  const answered = ans !== null;
+  quizCard.innerHTML = `
+    <div class="q-meta">
+      <div>
+        <span class="q-badge">${sec.icon} Question ${state.current+1}/30</span>
+        <div class="q-topic">${sec.title} · ${sec.subtitle}</div>
+      </div>
+      <span class="q-badge">${answered ? (ans===q.a ? '✅ Correct' : '❌ Try to review') : '🫧 Choose one'}</span>
+    </div>
+    <div class="question">${escapeHtml(q.q).replace('_____', '<span class="blank">_____</span>')}</div>
+    <div class="options">
+      ${q.opts.map((opt,i)=>{
+        let cls = '';
+        if(answered && i===q.a) cls = 'correct';
+        if(answered && i===ans && ans!==q.a) cls = 'wrong';
+        return `<button class="option ${cls}" data-choice="${i}" ${answered?'disabled':''}>
+          <span class="letter">${String.fromCharCode(65+i)}</span>
+          <span>${escapeHtml(opt)}</span>
+        </button>`;
+      }).join('')}
+    </div>
+    <div class="explanation ${answered?'show':''}">
+      <div class="ex-title">${answered && ans===q.a ? 'Đúng rồi nha ✨' : 'Chỗ này dễ bẫy nè 💡'}</div>
+      <p>${q.exp}</p>
+      <p class="counter"><b>Counter-check:</b> ${q.counter}</p>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" id="prevBtn">← Previous</button>
+      <button class="btn" id="nextBtn">${state.current===questions.length-1?'Finish':'Next →'}</button>
+      <button class="btn pink" id="submitBtn">Submit / Result</button>
+      <button class="btn secondary" id="resetBtn">Reset</button>
+    </div>
+  `;
+  quizCard.querySelectorAll('.option').forEach(btn=>{
+    btn.addEventListener('click',()=>choose(+btn.dataset.choice));
+  });
+  $('#prevBtn').disabled = state.current===0;
+  $('#prevBtn').addEventListener('click',()=>goTo(state.current-1));
+  $('#nextBtn').addEventListener('click',()=>{
+    if(state.current < questions.length-1) goTo(state.current+1);
+    else showResult();
+  });
+  $('#submitBtn').addEventListener('click',showResult);
+  $('#resetBtn').addEventListener('click',resetQuiz);
+
+  makeReview();
+  updateStats();
+}
+
+function goTo(i){
+  state.current = Math.max(0, Math.min(questions.length-1, i));
+  render();
+  quizCard.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function choose(i){
+  if(state.answers[state.current] !== null) return;
+  const q = questions[state.current];
+  state.answers[state.current] = i;
+  playSound(i===q.a);
+  showToast(i===q.a ? 'Correct! Bé giỏi quá 🫧' : 'Not quite — xem giải thích nha 💡');
+  render();
+  if(state.answers.every(x=>x!==null)) setTimeout(showResult, 450);
+}
+
+function playSound(ok){
+  if(!state.sound) return;
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = 'sine';
+    const now = ctx.currentTime;
+    osc.frequency.setValueAtTime(ok ? 660 : 220, now);
+    if(ok){
+      osc.frequency.setValueAtTime(880, now+.09);
+      gain.gain.setValueAtTime(.08, now);
+      gain.gain.exponentialRampToValueAtTime(.001, now+.22);
+      osc.start(now); osc.stop(now+.24);
+    }else{
+      osc.frequency.setValueAtTime(180, now+.1);
+      gain.gain.setValueAtTime(.07, now);
+      gain.gain.exponentialRampToValueAtTime(.001, now+.28);
+      osc.start(now); osc.stop(now+.3);
+    }
+  }catch(e){}
+}
+
+function showToast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(()=>t.classList.remove('show'),1300);
+}
+
+function showResult(){
+  const done = state.answers.filter(x=>x!==null).length;
+  const correct = state.answers.reduce((sum,ans,i)=>sum + (ans===questions[i].a ? 1 : 0),0);
+  const pct = Math.round(correct/questions.length*100);
+  $('#finalScore').textContent = `${correct}/30`;
+  let msg = '';
+  if(done < questions.length) msg = `Bạn đã làm ${done}/30 câu. Điểm hiện tại là ${correct}/30. Có thể review tiếp các câu chưa làm nha.`;
+  else if(pct >= 90) msg = 'Xuất sắc! Linking verbs của bạn rất chắc. Bây giờ nên review lại các câu tricky để tránh mất điểm oan.';
+  else if(pct >= 75) msg = 'Rất ổn rồi! Bạn nắm logic chính tốt, chỉ cần luyện thêm các cặp dễ nhầm như look / sound / become / remain.';
+  else if(pct >= 55) msg = 'Có nền rồi, nhưng còn nhầm giữa linking verb và verb thường. Hãy đọc kỹ counter-check sau mỗi câu.';
+  else msg = 'Chưa sao hết. Bài này nhiều bẫy B1. Làm lại 1 vòng và tập trung vào: chủ ngữ, thì, và adjective sau linking verb.';
+  $('#finalMsg').textContent = msg;
+  modal.classList.add('show');
+}
+
+function resetQuiz(){
+  state.answers = Array(questions.length).fill(null);
+  state.current = 0;
+  modal.classList.remove('show');
+  render();
+  showToast('Đã reset bài quiz 🔄');
+}
+
+$('#soundToggle').addEventListener('click',()=>{
+  state.sound = !state.sound;
+  $('#soundToggle').textContent = state.sound ? '🔊' : '🔇';
+  showToast(state.sound ? 'Sound on' : 'Sound off');
+});
+$('#closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+$('#resetModal').addEventListener('click',resetQuiz);
+modal.addEventListener('click',e=>{ if(e.target===modal) modal.classList.remove('show') });
+
+makeTabs();
+render();
+</script>
+</body>
+</html>
